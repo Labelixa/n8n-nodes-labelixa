@@ -658,7 +658,8 @@ test("Print Label: POST /v1/print with JSON, an explicit Accept and the derived 
   assert.equal(req.headers["Content-Type"], "application/json");
   assert.equal(req.headers["Idempotency-Key"], "n8n-1042-node-7f3a-0");
   assert.equal(req.headers["X-API-Key"], "lbx_test");
-  assert.match(req.headers["X-Client"], /^n8n-nodes-labelixa\/0\.2\.0$/);
+  const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  assert.equal(req.headers["X-Client"], `n8n-nodes-labelixa/${version}`);
   // The payload goes as `yuk`, never also as the old `zpl` alias; no `dil`
   // means the device's own language.
   assert.deepEqual(req.body, { device_id: "dev_1", yuk: ZPL, kopya: 2, etiket_sayisi: 1 });

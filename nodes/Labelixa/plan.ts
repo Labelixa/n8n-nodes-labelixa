@@ -93,10 +93,24 @@ export function number(value: number): string {
 }
 
 function labelPath(dpmm: number, widthIn: number, heightIn: number, suffix: string): string {
-	return `/v1/printers/${dpmm}dpmm/labels/${number(widthIn)}x${number(heightIn)}/${suffix}`;
+	return `/v1/printers/${number(dpmm)}dpmm/labels/${number(widthIn)}x${number(heightIn)}/${encodeURIComponent(suffix)}`;
+}
+
+/**
+ * The language as one the API has. The parameter can be an expression over
+ * incoming data and becomes part of the request path: any other text could
+ * address a different endpoint with the credential's key.
+ */
+function checkLanguage(language: string): void {
+	if (!(LANGUAGES as readonly string[]).includes(language)) {
+		throw new Error(`language must be one of ${LANGUAGES.join(', ')}`);
+	}
 }
 
 export function planRequest(p: Params): Plan {
+	if (p.operation === 'render' || p.operation === 'validate') {
+		checkLanguage(p.language);
+	}
 	switch (p.operation) {
 		case 'render': {
 			if (p.outputFormat === 'pdf') {
