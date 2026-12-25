@@ -123,7 +123,8 @@ protocol. The node renames them to English after parsing, at any depth, so
 a workflow reads `{{ $json.summary.total }}` rather than the wire name.
 A few fields carry a code word from a fixed set, and those values are
 English too: `risk.level` (`low`, `medium`, `high`), `risk.reasons`
-(`native`, `emulation`, `no_zpl_support`, `size_finding`),
+(`native`, `emulation`, `no_zpl_support`, `size_finding`,
+`width_exceeds_printhead`, `no_zpl_label`),
 `model.category` (`desktop`, `industrial`, `mobile`),
 `language_support.type` (`native`, `emulation`), `limitation`
 (`risk_analysis`) and the Detect Language `evidence[].code` signals (for

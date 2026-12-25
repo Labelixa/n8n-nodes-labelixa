@@ -100,6 +100,8 @@ export const VALUE_NAMES: Readonly<Record<string, Readonly<Record<string, string
 		emulasyon: 'emulation',
 		dil_yok: 'no_zpl_support',
 		boyut_bulgusu: 'size_finding',
+		genislik_asimi: 'width_exceeds_printhead',
+		zpl_yok: 'no_zpl_label',
 	},
 	'model.category': { masaustu: 'desktop', endustriyel: 'industrial', mobil: 'mobile' },
 	'language_support.type': { native: 'native', emulasyon: 'emulation' },

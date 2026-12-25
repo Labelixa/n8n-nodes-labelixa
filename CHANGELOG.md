@@ -4,6 +4,14 @@ All notable changes to this package are documented here. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-24
+
+### Security
+- **Label Code** operations accept only the listed languages (`zpl`, `epl`,
+  `tspl`, `cpcl`). *Language* can be an expression over incoming data and
+  is part of the request address; any other text could send the
+  credential's key to a different API endpoint.
+
 ## [0.2.0] - 2026-10-26
 
 ### Added

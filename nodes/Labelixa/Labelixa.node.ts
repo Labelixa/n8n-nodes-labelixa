@@ -28,7 +28,7 @@ import {
 /** Where a print failure keeps its structured fields on the n8n error. */
 const PRINT_FAILURE = 'printFailure';
 
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 
 /** Print requests wait this long for an answer unless the user sets another. */
 const DEFAULT_TIMEOUT_SECONDS = 30;
